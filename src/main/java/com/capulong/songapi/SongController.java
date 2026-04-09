@@ -11,7 +11,8 @@ import java.util.List;
 import java.util.Optional;
 
 @Controller
-@RequestMapping(path="/velasco/songs")
+// FIX: Changed path from "/velasco/songs" to your correct endpoint "/capulong/songs"
+@RequestMapping(path="/capulong/songs")
 public class SongController {
     @Autowired
     private SongRepository songRepository;
@@ -20,8 +21,8 @@ public class SongController {
     public ResponseEntity createSong(@RequestBody Song song) throws URISyntaxException {
         Song savedSong = songRepository.save(song);
         return ResponseEntity.ok()
-                // Note: Left as "garcia" to match the instructor's code exactly, though it seems like they made a copy-paste typo from another student!
-                .location(new URI("/garcia/songs/" + savedSong.getId()))
+                // FIX: Changed the location URI from "/garcia/songs/" to "/capulong/songs/"
+                .location(new URI("/capulong/songs/" + savedSong.getId()))
                 .body(savedSong);
     }
 
